@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DHCP Assignment</title>
+</head>
+<body>
+    <h2>DHCP Request Form</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if assigned_ip %}
+        <h3>Lease Info</h3>
+        <p>MAC Address: {{ mac }}</p>
+        <p>DHCP Version: {{ dhcp }}</p>
+        <p>Assigned IP: {{ assigned_ip }}</p>
+        <p>Lease Time: {{ lease_time }}</p>
+        <p>Timestamp: {{ timestamp }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
